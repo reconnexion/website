@@ -1,0 +1,22 @@
+---
+// Connexion avec un compte du Réseau Social Universel. Adresse fixe : c'est le redirect_uri déclaré dans /app.json.
+import Base from '../layouts/Base.astro';
+import { Bandeau } from '../blocs/Bandeau';
+import { PageConnexion } from '../components/Connexion';
+---
+<Base titre="Connexion">
+  <Bandeau
+    surtitre="Réseau Social Universel"
+    titre="Connexion"
+    texte="Connectez-vous avec votre compte ActivityPods, chez l'hébergeur de votre choix."
+  />
+  <section class="bloc">
+    <div class="conteneur">
+      <PageConnexion client:only="react">
+        <p slot="fallback" class="flex items-center gap-e2 text-gris italic">
+          <span class="loading loading-dots loading-sm" aria-hidden="true"></span>
+        </p>
+      </PageConnexion>
+    </div>
+  </section>
+</Base>

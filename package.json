@@ -9,6 +9,8 @@
     "start": "node --env-file-if-exists=.env dist/server/entry.mjs"
   },
   "dependencies": {
+    "@activitypods/app-manifest": "^2.3.2",
+    "@activitypods/refine-providers": "^2.3.2",
     "@astrojs/node": "^11.1.6",
     "@astrojs/react": "^7.0.0",
     "@tailwindcss/cli": "^4.3.3",

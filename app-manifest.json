@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/@activitypods/app-manifest/schema.json",
+  "name": "Reconnexion",
+  "description": {
+    "fr": "Site de la coopérative Reconnexion",
+    "en": "Website of the Reconnexion cooperative"
+  },
+  "thumbnail": "/favicon.png",
+  "supportedLocales": ["fr"],
+  "accessNeeds": {
+    "required": [
+      {
+        "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Profile",
+        "accessMode": ["acl:Read"]
+      }
+    ]
+  }
+}
