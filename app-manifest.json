@@ -8,11 +8,21 @@
   "thumbnail": "/favicon.png",
   "supportedLocales": ["fr"],
   "accessNeeds": {
-    "required": [
-      {
-        "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Profile",
-        "accessMode": ["acl:Read"]
-      }
-    ]
+    "@user": {
+      "required": [
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Profile",
+          "accessMode": ["acl:Read"]
+        }
+      ]
+    },
+    "organization": {
+      "required": [
+        {
+          "shapeTreeUri": "https://shapes.activitypods.org/shapetrees/as/Event",
+          "accessMode": ["acl:Read"]
+        }
+      ]
+    }
   }
 }

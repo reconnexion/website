@@ -55,6 +55,6 @@
 - Grist est lu **côté serveur uniquement** (`src/lib/grist.ts`).
 - Ne jamais appeler Grist depuis le navigateur ; passer par un endpoint `src/pages/api/*`.
 - Nombre d’utilisateurs des applications : NodeInfo de l’adresse du bouton principal (`src/lib/nodeinfo.ts`, cache d’une heure), affiché par un server island.
-- L'agenda vient de la collection « Événements » (`src/content/evenements/`) ; récurrences dans
+- L'agenda vient du porte-données du site une fois configuré, lu par le navigateur (`src/lib/agenda.ts`), sinon de la collection « Événements » (`src/content/evenements/`) ; récurrences dans
   `src/lib/evenements.ts` (partagé serveur / navigateur / aperçu), flux `/agenda.ics` dans `src/lib/ics.ts`.
 - Ne renvoyer que les champs publics.

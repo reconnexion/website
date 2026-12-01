@@ -16,11 +16,13 @@ const CLE_REDIRECTION = 'reconnexion.redirection';
 
 let instance: Promise<AuthProvider> | undefined;
 
+export const clientId = () => new URL('/app.json', window.location.origin).href;
+
 // Chargé à la demande : jsonld pèse lourd, inutile aux visiteurs qui ne se connectent pas
 export function connexion(): Promise<AuthProvider> {
   instance ??= import('@activitypods/refine-providers/auth-provider').then(({ default: creerAuthProvider }) =>
     creerAuthProvider({
-      clientId: new URL('/app.json', window.location.origin).href,
+      clientId: clientId(),
       // Pas de redirection vers l'écran d'autorisation pendant la lecture du site : vérifié à la connexion.
       appStatusCheckInterval: false,
     }),
@@ -54,6 +56,9 @@ const ecrire = (cle: string, valeur: string | null, stockage: () => Storage) => 
 };
 
 export const garderRedirection = (chemin: string) => ecrire(CLE_REDIRECTION, chemin, local);
+
+/** La page /configure a lancé la connexion ou l'autorisation : l'application n'est enregistrée que sur le porte-données. */
+export const configurationEnCours = () => lire(CLE_REDIRECTION, local) === '/configure';
 
 export function reprendreRedirection() {
   const chemin = cheminLocal(lire(CLE_REDIRECTION, local)) ?? '/';

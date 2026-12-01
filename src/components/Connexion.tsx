@@ -3,6 +3,7 @@ import { LogIn, LogOut, Server } from 'lucide-react';
 import {
   LISTE_POD_PROVIDERS,
   cheminLocal,
+  configurationEnCours,
   connexion,
   deconnecter,
   garderRedirection,
@@ -112,6 +113,11 @@ export function PageConnexion() {
     (async () => {
       const auth = await connexion();
       if (params.has('code')) await auth.handleCallback();
+      if (configurationEnCours()) {
+        if (params.has('code')) connexionReussie();
+        window.location.replace(params.has('code') ? '/configure' : '/configure?registered');
+        return;
+      }
       // Redirige vers l'écran d'autorisation si l'application n'est pas (ou plus) enregistrée
       if (await auth.registerApp()) {
         connexionReussie();

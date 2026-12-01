@@ -1,19 +1,23 @@
 ---
 // Server island : l'agenda est calculé à chaque requête (« aujourd'hui », prochaines occurrences des
-// événements récurrents), la page qui l'inclut reste statique. Les événements viennent de la
-// collection « Événements » (lus au build).
+// événements récurrents), la page qui l'inclut reste statique. Une fois le site configuré, le navigateur
+// lit les événements directement dans le porte-données ; sinon, collection « Événements » du CMS.
 import { Agenda, type AgendaProps } from '../blocs/Agenda';
 import { Calendrier } from '../blocs/_calendrier';
+import { AgendaPorteDonnees } from './AgendaPorteDonnees';
 import { tousLesEvenements } from '../lib/contenu';
+import { lireConfiguration } from '../lib/configuration';
 
 const props = Astro.props as AgendaProps;
+const config = await lireConfiguration();
 const donnees = {
-  fiches: tousLesEvenements(),
   maintenant: new Date().toISOString(),
   lien_ics: new URL('/agenda.ics', Astro.site).href,
   lien_ics_ouverts: new URL('/agenda-ouvert-a-tous.ics', Astro.site).href,
 };
 ---
-{props.affichage === 'calendrier'
-  ? <Calendrier client:load titre={props.titre} texte_vide={props.texte_vide} {...donnees} />
-  : <Agenda {...props} {...donnees} />}
+{config
+  ? <AgendaPorteDonnees client:load {...props} {...donnees} storageWebId={config.storageWebId} />
+  : props.affichage === 'calendrier'
+    ? <Calendrier client:load titre={props.titre} texte_vide={props.texte_vide} fiches={tousLesEvenements()} {...donnees} />
+    : <Agenda {...props} fiches={tousLesEvenements()} {...donnees} />}
