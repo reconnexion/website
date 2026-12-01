@@ -15,6 +15,9 @@ import {
   type PodProvider,
 } from '../lib/connexion';
 
+// En développement, le Pod provider local en plus de la liste publique
+const HEBERGEURS_DEV: PodProvider[] = import.meta.env.DEV ? [{ 'apods:baseUrl': 'http://localhost:3000/', 'apods:area': 'Local' }] : [];
+
 const classeLienMenu =
   'inline-flex cursor-pointer items-center gap-e2 px-e3 py-e2 max-sm:px-e1 lg:max-xl:px-e1 font-titre text-s font-medium hover:bg-fond focus-visible:bg-fond';
 
@@ -105,8 +108,8 @@ export function PageConnexion() {
           if (!reponse.ok) throw new Error(reponse.statusText);
           return reponse.json();
         })
-        .then((json) => setProviders([json['ldp:contains'] ?? []].flat()))
-        .catch(() => setErreur('Impossible de charger la liste des hébergeurs.'));
+        .then((json) => setProviders([...HEBERGEURS_DEV, ...[json['ldp:contains'] ?? []].flat()]))
+        .catch(() => (HEBERGEURS_DEV.length ? setProviders(HEBERGEURS_DEV) : setErreur('Impossible de charger la liste des hébergeurs.')));
       return;
     }
 
