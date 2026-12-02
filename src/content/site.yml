@@ -28,22 +28,16 @@ menu:
     lien: /services
     icone: telephone
     sous_menu: []
-  - texte: Nous rencontrer
-    lien: ''
-    icone: poignee_de_main
-    sous_menu:
-      - texte: Hackathon novembre 2026
-        lien: /nous-rencontrer/hackathon-nov-2026
-      - texte: Agenda
-        lien: /nous-rencontrer/agenda
   - texte: Contribuer
-    lien: /contribuer
+    lien: ''
     icone: main
-    sous_menu: []
-  - texte: Forum
-    lien: https://forum.reconnexion.coop
-    icone: bulle
-    sous_menu: []
+    sous_menu:
+      - texte: Comment contribuer
+        lien: /contribuer
+      - texte: Agenda
+        lien: /contribuer/agenda
+      - texte: Forum
+        lien: https://forum.reconnexion.coop
 pied_de_page: |-
   En attendant que le Réseau Social Universel soit une réalité, n'hésitez pas à nous suivre sur les réseaux sociaux existants ;-)
   **[Mastodon](https://mamot.fr/@reconnexion) · [Bluesky](https://bsky.app/profile/reconnexion.bsky.social) · [LinkedIn](https://www.linkedin.com/company/reconnexion-coop/)**

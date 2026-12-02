@@ -1,9 +1,9 @@
 titre: Agenda
-slug: nous-rencontrer/agenda
+slug: contribuer/agenda
 description: Les prochains événements et visios de la coopérative Reconnexion.
 sections:
   - type: bandeau
-    surtitre: Nous rencontrer
+    surtitre: Contribuer
     titre: Agenda
   - type: agenda
     affichage: calendrier

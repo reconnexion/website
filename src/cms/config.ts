@@ -71,7 +71,7 @@ export const config = {
           name: 'slug',
           label: 'Adresse',
           widget: 'string',
-          hint: '« index » pour la page d’accueil, sinon des mots sans espace (ex. « contribuer » ou « nous-rencontrer/agenda »).',
+          hint: '« index » pour la page d’accueil, sinon des mots sans espace (ex. « contribuer » ou « contribuer/agenda »).',
           pattern: ['^[a-z0-9-]+(/[a-z0-9-]+)*$', 'Minuscules, chiffres, tirets et « / » uniquement'],
         },
         { name: 'description', label: 'Description (moteurs de recherche)', widget: 'text', required: false },

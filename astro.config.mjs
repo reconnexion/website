@@ -12,5 +12,6 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://reconnexion.coop',
   adapter: node({ mode: 'standalone' }),
   integrations: [react()],
+  redirects: { '/nous-rencontrer/agenda': '/contribuer/agenda' },
   vite: { plugins: [tailwindcss()] },
 });

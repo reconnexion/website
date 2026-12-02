@@ -15,6 +15,9 @@ const { site, chemin } = Astro.props;
 const correspond = (lien?: string) => !!lien && (lien === chemin || (lien !== '/' && chemin.startsWith(`${lien}/`)));
 const estActif = (l: LienMenu) => correspond(l.lien) || !!l.sous_menu?.some((s) => correspond(s.lien));
 const externe = (lien?: string) => !!lien && /^https?:\/\//.test(lien);
+// Dans un sous-menu, seul le lien le plus précis est actif (/contribuer/agenda plutôt que /contribuer).
+const lienActif = (l: LienMenu) =>
+  [l.lien, ...(l.sous_menu ?? []).map((s) => s.lien)].filter(correspond).sort((a, b) => b!.length - a!.length)[0];
 
 // Boutons « Menu » et « Fermer » de même largeur : le logo ne bouge pas quand le menu mobile s'ouvre.
 // Petits écrans : logo un peu réduit (< 400 px), puis icône seule (< 360 px), pour que l'en-tête tienne sur une ligne.
@@ -60,7 +63,9 @@ const classeLogo = 'h-7 w-auto max-[400px]:h-6 sm:h-8';
                       <li>
                         <a
                           href={s.lien}
-                          class:list={[correspond(s.lien) && 'bg-base-200 font-semibold text-vert-fonce']}
+                          target={externe(s.lien) ? '_blank' : undefined}
+                          rel={externe(s.lien) ? 'noopener' : undefined}
+                          class:list={[s.lien === lienActif(l) && 'bg-base-200 font-semibold text-vert-fonce']}
                           aria-current={s.lien === chemin ? 'page' : undefined}
                         >{s.texte}</a>
                       </li>
@@ -117,13 +122,13 @@ const classeLogo = 'h-7 w-auto max-[400px]:h-6 sm:h-8';
                 </span>
                 <ul class="ms-e4">
                   {l.lien && (
-                    <li><a href={l.lien} class:list={[correspond(l.lien) && 'bg-base-200 font-semibold text-vert-fonce']}>{l.texte}</a></li>
+                    <li><a href={l.lien} class:list={[l.lien === lienActif(l) && 'bg-base-200 font-semibold text-vert-fonce']}>{l.texte}</a></li>
                   )}
                   {l.sous_menu.map((s) => (
                     <li>
                       <a
                         href={s.lien}
-                        class:list={[correspond(s.lien) && 'bg-base-200 font-semibold text-vert-fonce']}
+                        class:list={[s.lien === lienActif(l) && 'bg-base-200 font-semibold text-vert-fonce']}
                         aria-current={s.lien === chemin ? 'page' : undefined}
                         target={externe(s.lien) ? '_blank' : undefined}
                         rel={externe(s.lien) ? 'noopener' : undefined}

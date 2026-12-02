@@ -71,7 +71,7 @@ sections:
       - titre: Je veux rencontrer des gens
         texte: Des rencontres sont organisées tous les 3 mois à différents endroits en France, c'est un excellent moyen de découvrir le projet et de rencontrer les gens qui le portent.
         bouton_texte: Rencontres
-        bouton_lien: /nous-rencontrer/hackathon-nov-2026
+        bouton_lien: /contribuer/agenda
       - titre: Je veux comprendre le côté technique
         texte: Les applications que nous proposons sont toutes open source et fonctionnent de manière décentralisée. Les personnes plus techniques sont invitées à le découvrir.
         bouton_texte: Le coin technique
