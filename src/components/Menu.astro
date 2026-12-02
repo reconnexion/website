@@ -3,6 +3,7 @@
 // Sous-menus en CSS (survol + focus clavier) ; sur mobile, menu plein écran dans une <dialog>.
 import { ChevronDown, Menu as IconeMenu, X } from 'lucide-react';
 import { icones } from '../lib/icones';
+import { BoutonConnexion, LienConnexion } from './Connexion';
 import type { Site, LienMenu } from '../lib/contenu';
 
 interface Props {
@@ -20,9 +21,9 @@ const lienActif = (l: LienMenu) =>
   [l.lien, ...(l.sous_menu ?? []).map((s) => s.lien)].filter(correspond).sort((a, b) => b!.length - a!.length)[0];
 
 // Boutons « Menu » et « Fermer » de même largeur : le logo ne bouge pas quand le menu mobile s'ouvre.
-// Petits écrans : logo un peu réduit (< 400 px), puis icône seule (< 360 px), pour que l'en-tête tienne sur une ligne.
+// Petits écrans : logo un peu réduit (< 400 px) et bouton « Menu » sans texte (< 430 px), pour que l'en-tête tienne sur une ligne.
 const classeBoutonMenu =
-  'inline-flex w-28 shrink-0 cursor-pointer items-center justify-center gap-e2 px-e3 py-e2 font-titre text-s font-medium hover:bg-fond focus-visible:bg-fond max-[359px]:w-auto';
+  'inline-flex w-28 shrink-0 cursor-pointer items-center justify-center gap-e2 px-e3 py-e2 font-titre text-s font-medium hover:bg-fond focus-visible:bg-fond max-[429px]:w-auto';
 const classeLogo = 'h-7 w-auto max-[400px]:h-6 sm:h-8';
 ---
 <header class="sticky top-0 z-20 bg-barre print:hidden">
@@ -87,11 +88,14 @@ const classeLogo = 'h-7 w-auto max-[400px]:h-6 sm:h-8';
       </ul>
     </nav>
 
-    <div class="navbar-end ml-auto w-auto lg:hidden">
+    <div class="navbar-end ml-auto w-auto shrink-0 sm:gap-e1">
+      <BoutonConnexion client:only="react">
+        <LienConnexion slot="fallback" chemin={chemin} />
+      </BoutonConnexion>
       {/* Ouvre le menu plein écran ci-dessous (script data-dialogue de Base.astro). Même style que les liens du menu. */}
-      <button type="button" class={classeBoutonMenu} data-dialogue="menu-mobile" aria-haspopup="dialog">
+      <button type="button" class:list={[classeBoutonMenu, 'lg:hidden']} data-dialogue="menu-mobile" aria-haspopup="dialog">
         <IconeMenu size={18} aria-hidden="true" />
-        <span class="max-[359px]:sr-only">{site.texte_menu}</span>
+        <span class="max-[429px]:sr-only">{site.texte_menu}</span>
       </button>
     </div>
   </div>
@@ -106,7 +110,7 @@ const classeLogo = 'h-7 w-auto max-[400px]:h-6 sm:h-8';
         <form method="dialog">
           <button class={classeBoutonMenu}>
             <X size={18} aria-hidden="true" />
-            <span class="max-[359px]:sr-only">Fermer</span>
+            <span class="max-[429px]:sr-only">Fermer</span>
           </button>
         </form>
       </div>

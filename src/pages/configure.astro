@@ -1,0 +1,18 @@
+---
+// Choix du porte-données du site. Adresse mentionnée nulle part : la première personne qui va au bout en devient owner.
+import Base from '../layouts/Base.astro';
+import { Bandeau } from '../blocs/Bandeau';
+import { PageConfiguration } from '../components/Configuration';
+---
+<Base titre="Configuration">
+  <Bandeau surtitre="Réseau Social Universel" titre="Configuration" texte="Choix du porte-données collectif du site." />
+  <section class="bloc">
+    <div class="conteneur">
+      <PageConfiguration client:only="react">
+        <p slot="fallback" class="flex items-center gap-e2 text-gris italic">
+          <span class="loading loading-dots loading-sm" aria-hidden="true"></span>
+        </p>
+      </PageConfiguration>
+    </div>
+  </section>
+</Base>

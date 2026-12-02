@@ -6,3 +6,6 @@ dist/
 public/admin/config.yml
 public/admin/apercu.js
 public/admin/apercu.css
+
+# Clé de l'agent et porte-données choisi (cf. src/lib/agent.ts)
+data/
